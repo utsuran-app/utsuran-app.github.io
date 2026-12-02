@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utsuran Privacy Policy</title>
+<style>
+/* VOICE: calm, formal, trustworthy — a well-set policy memo
+   IDEA: a printed privacy notice slipped into an app box
+   PICTURE: one flow diagram — photo → this device → clean image, cloud crossed out
+   COLOUR and TYPE: white ground, ink black, one app blue accent; system Japanese sans
+   LAYOUT: single 720px column, summary + diagram first, numbered-by-heading sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181c,#eceef1);--mute:light-dark(#5b6270,#a3a9b5);--line:light-dark(#e3e6ea,#2a2e35);--acc:light-dark(#0a66d8,#5aa2ff);--soft:light-dark(#f2f6fc,#18202c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,16px) 64px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:28px}
+.app{font-weight:700;font-size:15px;color:var(--mute)}
+.lang{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:999px}
+.lang button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:8px 16px;border-radius:999px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--acc);color:#fff}
+.lang button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.date{color:var(--mute);font-size:14px;margin:0 0 28px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr) auto minmax(0,1fr);align-items:center;gap:10px;background:var(--soft);border-radius:16px;padding:22px 18px;margin-bottom:12px}
+.node{text-align:center;font-size:14px;font-weight:600}
+.node svg{display:block;margin:0 auto 6px;width:44px;height:44px}
+.node.dev{background:var(--bg);border:2px solid var(--acc);border-radius:14px;padding:12px 8px;color:var(--acc)}
+.arr{color:var(--mute);font-size:20px}
+.nocloud{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mute);font-size:14px;margin:0 0 32px}
+.nocloud svg{width:28px;height:28px;flex:none}
+.lead{font-size:17px;font-weight:600;border-left:0;margin:0 0 32px}
+h2{font-size:20px;line-height:1.35;margin:36px 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+ul{padding-left:1.3em;margin:8px 0}
+li{margin:6px 0}
+a{color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.note{font-size:14px;color:var(--mute)}
+[data-lang]{display:none}
+[data-lang].on{display:block}
+@media(max-width:600px){.flow{grid-template-columns:1fr;text-align:center}.arr{transform:rotate(90deg);justify-self:center}
+  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="app">Utsuran / BlurGuard</span>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" id="btn-ja" data-set="ja">日本語</button>
+    <button type="button" id="btn-en" data-set="en">English</button>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-photo" viewBox="0 0 44 44"><rect x="5" y="9" width="34" height="26" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="15" cy="18" r="3.5" fill="currentColor"/><path d="M7 32l10-10 7 7 5-5 9 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 44 44"><rect x="12" y="4" width="20" height="36" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M22 14l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10v-5z" fill="currentColor"/></symbol>
+  <symbol id="i-clean" viewBox="0 0 44 44"><rect x="5" y="9" width="34" height="26" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M14 22l6 6 11-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-nocloud" viewBox="0 0 28 28"><path d="M8 21h12a5 5 0 0 0 0-10 7 7 0 0 0-13 2 4 4 0 0 0 1 8z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 4l20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<!-- ===== 日本語 ===== -->
+<article data-lang="ja" lang="ja">
+  <h1>プライバシーポリシー</h1>
+  <p class="date">制定日：2026年12月2日</p>
+
+  <div class="flow" aria-label="写真の処理の流れ">
+    <div class="node"><svg><use href="#i-photo"/></svg>選んだ写真</div>
+    <div class="arr" aria-hidden="true">→</div>
+    <div class="node dev"><svg><use href="#i-phone"/></svg>この端末の中だけで<br>検出・加工</div>
+    <div class="arr" aria-hidden="true">→</div>
+    <div class="node"><svg><use href="#i-clean"/></svg>情報を消した画像</div>
+  </div>
+  <p class="nocloud"><svg><use href="#i-nocloud"/></svg>画像が外部のサーバーに送られることはありません</p>
+
+  <p class="lead">本アプリ「Utsuran」（以下「本アプリ」）は、写真の処理をすべてお使いの端末の中で行います。写真や写真から読み取った情報を、開発者や第三者に送信・保存することはありません。</p>
+
+  <h2>1. 写真の取り扱い</h2>
+  <ul>
+    <li>ご自身で選んだ写真だけを読み込みます。写真の選択には iOS 標準の写真ピッカーを使うため、本アプリから写真ライブラリ全体は見えません。</li>
+    <li>文字・顔・瞳・ガラスや画面の検出、ぼかし等の加工、位置情報（Exif）などのメタデータの削除は、すべて端末上の Apple 標準機能で行います。</li>
+    <li>写真や、写真から読み取った文字は、処理のあいだ端末のメモリ上で一時的に扱うだけで、本アプリ内に保存しません。</li>
+    <li>加工した画像は、ご自身で「保存」または「共有」を選んだときだけ、カメラロールや共有先のアプリに渡されます。カメラロールへの保存には「追加のみ」の権限を使い、元の写真は変更しません。</li>
+  </ul>
+
+  <h2>2. 端末とご自身の iCloud に保存する情報</h2>
+  <p>月ごとの利用枠を管理するため、次の数値だけを保存します。</p>
+  <table class="stack">
+    <thead><tr><th>内容</th><th>保存場所</th><th>目的</th></tr></thead>
+    <tbody>
+      <tr><td>今月の書き出し枚数、最終リセット年月、累計ブロック件数</td><td>端末のキーチェーン、およびご自身の iCloud（キー値ストレージ）</td><td>無料枠・プランごとの上限の管理、ホーム画面の実績表示</td></tr>
+    </tbody>
+  </table>
+  <p class="note">これらは数値だけで、写真や個人を特定できる情報は含みません。iCloud に保存されたデータはご自身の Apple アカウント内にあり、開発者は閲覧できません。</p>
+
+  <h2>3. 購入情報</h2>
+  <p>サブスクリプションの購入・決済・解約は、すべて Apple の App Store が処理します。開発者がお客様の氏名、メールアドレス、支払い情報を受け取ることはありません。本アプリは、有効なプランを判定するために Apple から購入状況（どのプランが有効か）のみを受け取ります。Apple による情報の取り扱いは <a href="https://www.apple.com/jp/legal/privacy/">Apple のプライバシーポリシー</a> をご覧ください。</p>
+
+  <h2>4. 収集しない情報</h2>
+  <ul>
+    <li>アカウント登録・ログインはありません。氏名、メールアドレス、電話番号などは収集しません。</li>
+    <li>位置情報、連絡先、広告識別子（IDFA）は取得しません。</li>
+    <li>アクセス解析ツール、広告、トラッキングの仕組みは一切組み込んでいません。</li>
+  </ul>
+
+  <h2>5. 第三者への提供</h2>
+  <p>本アプリが開発者や第三者に送る情報はないため、第三者へ提供することもありません。</p>
+
+  <h2>6. データの削除</h2>
+  <ul>
+    <li>本アプリを削除すると、本アプリが端末に保存した情報の多くは削除されます。ただし iOS の仕様上、キーチェーンの数値は端末に残る場合があります。</li>
+    <li>iCloud に保存された数値は、iOS の「設定」→ ご自身の名前 →「iCloud」→「アカウントのストレージを管理」から削除できます。</li>
+  </ul>
+
+  <h2>7. お子さまの利用</h2>
+  <p>本アプリは個人情報を収集しないため、年齢にかかわらず個人情報が収集されることはありません。</p>
+
+  <h2>8. ポリシーの変更</h2>
+  <p>内容を変更する場合は、このページで改定日とあわせてお知らせします。</p>
+
+  <h2>9. お問い合わせ</h2>
+  <p>本ポリシーに関するお問い合わせは、App Store の本アプリのページに記載のサポート窓口までご連絡ください。</p>
+</article>
+
+<!-- ===== English ===== -->
+<article data-lang="en" lang="en">
+  <h1>Privacy Policy</h1>
+  <p class="date">Effective: December 2, 2026</p>
+
+  <div class="flow" aria-label="How your photo is processed">
+    <div class="node"><svg><use href="#i-photo"/></svg>Your photo</div>
+    <div class="arr" aria-hidden="true">→</div>
+    <div class="node dev"><svg><use href="#i-phone"/></svg>Detected &amp; edited<br>on this device only</div>
+    <div class="arr" aria-hidden="true">→</div>
+    <div class="node"><svg><use href="#i-clean"/></svg>Clean image</div>
+  </div>
+  <p class="nocloud"><svg><use href="#i-nocloud"/></svg>Your images are never sent to any server</p>
+
+  <p class="lead">BlurGuard (“the App”) processes your photos entirely on your device. Neither your photos nor anything read from them is sent to or stored by the developer or any third party.</p>
+
+  <h2>1. Your photos</h2>
+  <ul>
+    <li>The App reads only the photos you choose. It uses the standard iOS photo picker, so it cannot see the rest of your photo library.</li>
+    <li>Detecting text, faces, eyes, glass and screens, applying blur and other effects, and removing location (Exif) and other metadata are all done on your device with Apple’s built-in frameworks.</li>
+    <li>Photos and any text read from them are held only temporarily in memory while being processed, and are not stored by the App.</li>
+    <li>An edited image leaves the App only when you choose Save or Share. Saving uses add-only access to your photo library; your original photo is never changed.</li>
+  </ul>
+
+  <h2>2. What is stored on your device and in your own iCloud</h2>
+  <p>To manage monthly limits, the App stores only the following numbers.</p>
+  <table class="stack">
+    <thead><tr><th>Data</th><th>Where</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>Exports this month, month of last reset, total risks blocked</td><td>Your device’s keychain and your own iCloud (key-value storage)</td><td>Free and plan limits; the total shown on the home screen</td></tr>
+    </tbody>
+  </table>
+  <p class="note">These are numbers only and contain no photos or personally identifying information. Data in iCloud stays in your own Apple account and cannot be viewed by the developer.</p>
+
+  <h2>3. Purchases</h2>
+  <p>Subscriptions, payments and cancellations are handled entirely by Apple’s App Store. The developer never receives your name, email address or payment details. The App receives only your purchase status (which plan is active) from Apple. See <a href="https://www.apple.com/legal/privacy/">Apple’s Privacy Policy</a> for how Apple handles your information.</p>
+
+  <h2>4. What we do not collect</h2>
+  <ul>
+    <li>There is no account or sign-in. We do not collect your name, email address or phone number.</li>
+    <li>We do not access your location, contacts or advertising identifier (IDFA).</li>
+    <li>The App contains no analytics, advertising or tracking of any kind.</li>
+  </ul>
+
+  <h2>5. Sharing with third parties</h2>
+  <p>Because the App sends no information to the developer or anyone else, nothing is shared with third parties.</p>
+
+  <h2>6. Deleting your data</h2>
+  <ul>
+    <li>Deleting the App removes most of what it stored on your device. Due to how iOS works, the numbers in the keychain may remain on the device.</li>
+    <li>You can delete the numbers stored in iCloud in iOS Settings → your name → iCloud → Manage Account Storage.</li>
+  </ul>
+
+  <h2>7. Children</h2>
+  <p>The App collects no personal information from anyone, regardless of age.</p>
+
+  <h2>8. Changes</h2>
+  <p>If this policy changes, we will post the update on this page with a new effective date.</p>
+
+  <h2>9. Contact</h2>
+  <p>For questions about this policy, please use the support contact listed on the App’s App Store page.</p>
+</article>
+</main>
+<script>
+{
+  const set = (lang) => {
+    for (const a of document.querySelectorAll('[data-lang]')) a.classList.toggle('on', a.dataset.lang === lang);
+    for (const b of document.querySelectorAll('[data-set]')) b.setAttribute('aria-pressed', String(b.dataset.set === lang));
+    document.documentElement.lang = lang;
+    document.title = lang === 'ja' ? 'Utsuran プライバシーポリシー' : 'BlurGuard Privacy Policy';
+  };
+  const initial = () => {
+    const h = location.hash.slice(1);
+    if (h === 'ja' || h === 'en') return h;
+    return (navigator.language || 'ja').toLowerCase().startsWith('ja') ? 'ja' : 'en';
+  };
+  for (const b of document.querySelectorAll('[data-set]')) {
+    b.addEventListener('click', () => { set(b.dataset.set); try { history.replaceState(null, '', '#' + b.dataset.set); } catch (e) {} });
+  }
+  window.addEventListener('hashchange', () => set(initial()));
+  set(initial());
+}
+</script>
+</body>
+</html>
