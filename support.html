@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utsuran Support</title>
+<style>
+/* VOICE: calm, helpful help-desk page
+   IDEA: a printed help card from the app box
+   PICTURE: one prominent contact button
+   COLOUR and TYPE: white, ink black, app blue; system Japanese sans
+   LAYOUT: single 720px column — contact first, then FAQ */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181c,#eceef1);--mute:light-dark(#5b6270,#a3a9b5);--line:light-dark(#e3e6ea,#2a2e35);--acc:light-dark(#0a66d8,#5aa2ff);--soft:light-dark(#f2f6fc,#18202c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,16px) 64px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:28px}
+.app{font-weight:700;font-size:15px;color:var(--mute);text-decoration:none}
+.lang{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:999px}
+.lang button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:8px 16px;border-radius:999px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--acc);color:#fff}
+.lang button:focus-visible,.cta:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+.contact{background:var(--soft);border-radius:16px;padding:22px;margin:20px 0 36px}
+.contact p{margin:0 0 14px}
+.cta{display:inline-block;background:var(--acc);color:#fff;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:12px;min-height:44px}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+h2{font-size:20px;margin:0 0 8px}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:600;padding:10px 0;list-style-position:outside}
+details p{margin:0 0 12px;color:var(--ink)}
+a{color:var(--acc)}
+footer{margin-top:40px;font-size:14px;color:var(--mute)}
+[data-lang]{display:none}
+[data-lang].on{display:block}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a class="app" href="./">Utsuran / BlurGuard</a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-set="ja">日本語</button>
+    <button type="button" data-set="en">English</button>
+  </div>
+</header>
+
+<article data-lang="ja" lang="ja">
+  <h1>サポート</h1>
+  <div class="contact">
+    <p>ご質問・不具合のご報告は、下のフォームからお送りください。返信が必要な場合は、フォームにメールアドレスをご記入ください。</p>
+    <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeYrD-xB-4xxdxY2SkHQpD2ZhW9ZZeAeaxk7x6nbOMbTbroYg/viewform">お問い合わせフォームを開く</a>
+    <p class="note">不具合の場合は、お使いの端末とiOSのバージョン、どの画面で何をしたかを書いていただけると早く解決できます。</p>
+  </div>
+
+  <h2>よくある質問</h2>
+  <details><summary>写真がどこかに送信されることはありますか？</summary>
+    <p>ありません。検出・加工・メタデータの削除はすべて端末の中で行われ、写真が外部のサーバーに送られることはありません。詳しくは<a href="privacy.html#ja">プライバシーポリシー</a>をご覧ください。</p></details>
+  <details><summary>位置情報（Exif）は本当に消えていますか？</summary>
+    <p>書き出した画像は、位置情報・撮影日時・カメラ機種などのメタデータを含まない新しい画像として作られます。書き出し時にもう一度中身を確認し、位置情報などが残っていた場合は書き出しを中止します。元の写真は変更されません。</p></details>
+  <details><summary>AIが見逃した場所があります</summary>
+    <p>編集画面の筆のボタンで「手動ブラシ」に切り替え、指でなぞると消す範囲を追加できます。間違えたときは取り消しボタンで戻せます。</p></details>
+  <details><summary>毎月何枚まで書き出せますか？</summary>
+    <p>無料プランは月5枚、Standardは月300枚、Proは月2,000枚までです。毎月1日にリセットされます。</p></details>
+  <details><summary>購入したプランが反映されません</summary>
+    <p>アプリの設定画面、またはプラン画面の「購入を復元」を押してください。同じApple IDで購入したプランが復元されます。</p></details>
+  <details><summary>サブスクリプションを解約したい</summary>
+    <p>iPhoneの「設定」→ ご自身の名前 →「サブスクリプション」から解約できます。アプリの設定画面の「サブスクリプションを管理」からも開けます。期間の終了日の24時間前までに解約すると、次回の更新は行われません。</p></details>
+  <details><summary>返金してほしい</summary>
+    <p>App Storeでの購入の返金は、Appleが受け付けています。<a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a> からお申し込みください。</p></details>
+</article>
+
+<article data-lang="en" lang="en">
+  <h1>Support</h1>
+  <div class="contact">
+    <p>For questions or bug reports, please use the form below. If you would like a reply, include your email address in the form.</p>
+    <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeYrD-xB-4xxdxY2SkHQpD2ZhW9ZZeAeaxk7x6nbOMbTbroYg/viewform">Open the contact form</a>
+    <p class="note">For bugs, telling us your device, iOS version and what you did on which screen helps us fix things faster.</p>
+  </div>
+
+  <h2>FAQ</h2>
+  <details><summary>Are my photos sent anywhere?</summary>
+    <p>No. Detection, editing and metadata removal all happen on your device; your photos are never sent to any server. See the <a href="privacy.html#en">Privacy Policy</a> for details.</p></details>
+  <details><summary>Is the location data (Exif) really removed?</summary>
+    <p>Exported images are created as new images without location, capture date, camera model or other metadata. The App checks the result again when exporting and stops if any such data remains. Your original photo is not changed.</p></details>
+  <details><summary>The AI missed something</summary>
+    <p>Tap the brush button on the edit screen to switch to the manual brush, then trace over the area to add it. Use Undo if you make a mistake.</p></details>
+  <details><summary>How many images can I export each month?</summary>
+    <p>Free: 5, Standard: 300, Pro: 2,000 images per month. Counts reset on the 1st of each month.</p></details>
+  <details><summary>My purchase isn’t showing</summary>
+    <p>Tap Restore Purchases in the App’s Settings or on the plans screen. Plans bought with the same Apple Account will be restored.</p></details>
+  <details><summary>How do I cancel my subscription?</summary>
+    <p>Go to iPhone Settings → your name → Subscriptions, or tap Manage subscription in the App’s Settings. Cancel at least 24 hours before the end of the current period to stop the next renewal.</p></details>
+  <details><summary>I’d like a refund</summary>
+    <p>Refunds for App Store purchases are handled by Apple. Please request one at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p></details>
+</article>
+
+<footer><a href="privacy.html">Privacy Policy / プライバシーポリシー</a></footer>
+</main>
+<script>
+{
+  const set = (lang) => {
+    for (const a of document.querySelectorAll('[data-lang]')) a.classList.toggle('on', a.dataset.lang === lang);
+    for (const b of document.querySelectorAll('[data-set]')) b.setAttribute('aria-pressed', String(b.dataset.set === lang));
+    document.documentElement.lang = lang;
+    document.title = lang === 'ja' ? 'Utsuran サポート' : 'BlurGuard Support';
+  };
+  const initial = () => {
+    const h = location.hash.slice(1);
+    if (h === 'ja' || h === 'en') return h;
+    return (navigator.language || 'ja').toLowerCase().startsWith('ja') ? 'ja' : 'en';
+  };
+  for (const b of document.querySelectorAll('[data-set]')) {
+    b.addEventListener('click', () => { set(b.dataset.set); try { history.replaceState(null, '', '#' + b.dataset.set); } catch (e) {} });
+  }
+  window.addEventListener('hashchange', () => set(initial()));
+  set(initial());
+}
+</script>
+</body>
+</html>
