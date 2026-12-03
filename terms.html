@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utsuran 利用規約</title>
+<style>
+/* VOICE: calm, formal, trustworthy — a well-set policy memo
+   IDEA: a printed privacy notice slipped into an app box
+   PICTURE: one flow diagram — photo → this device → clean image, cloud crossed out
+   COLOUR and TYPE: white ground, ink black, one app blue accent; system Japanese sans
+   LAYOUT: single 720px column, summary + diagram first, numbered-by-heading sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181c,#eceef1);--mute:light-dark(#5b6270,#a3a9b5);--line:light-dark(#e3e6ea,#2a2e35);--acc:light-dark(#0a66d8,#5aa2ff);--soft:light-dark(#f2f6fc,#18202c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,16px) 64px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:28px}
+.app{font-weight:700;font-size:15px;color:var(--mute)}
+.lang{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:999px}
+.lang button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:8px 16px;border-radius:999px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--acc);color:#fff}
+.lang button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.date{color:var(--mute);font-size:14px;margin:0 0 28px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr) auto minmax(0,1fr);align-items:center;gap:10px;background:var(--soft);border-radius:16px;padding:22px 18px;margin-bottom:12px}
+.node{text-align:center;font-size:14px;font-weight:600}
+.node svg{display:block;margin:0 auto 6px;width:44px;height:44px}
+.node.dev{background:var(--bg);border:2px solid var(--acc);border-radius:14px;padding:12px 8px;color:var(--acc)}
+.arr{color:var(--mute);font-size:20px}
+.nocloud{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mute);font-size:14px;margin:0 0 32px}
+.nocloud svg{width:28px;height:28px;flex:none}
+.lead{font-size:17px;font-weight:600;border-left:0;margin:0 0 32px}
+h2{font-size:20px;line-height:1.35;margin:36px 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+ul{padding-left:1.3em;margin:8px 0}
+li{margin:6px 0}
+li.sub{margin-left:1.4em;list-style:circle}
+a{color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.note{font-size:14px;color:var(--mute)}
+[data-lang]{display:none}
+[data-lang].on{display:block}
+@media(max-width:600px){.flow{grid-template-columns:1fr;text-align:center}.arr{transform:rotate(90deg);justify-self:center}
+  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="app">Utsuran / BlurGuard</span>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" id="btn-ja" data-set="ja">日本語</button>
+    <button type="button" id="btn-en" data-set="en">English</button>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-photo" viewBox="0 0 44 44"><rect x="5" y="9" width="34" height="26" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="15" cy="18" r="3.5" fill="currentColor"/><path d="M7 32l10-10 7 7 5-5 9 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 44 44"><rect x="12" y="4" width="20" height="36" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M22 14l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10v-5z" fill="currentColor"/></symbol>
+  <symbol id="i-clean" viewBox="0 0 44 44"><rect x="5" y="9" width="34" height="26" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M14 22l6 6 11-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-nocloud" viewBox="0 0 28 28"><path d="M8 21h12a5 5 0 0 0 0-10 7 7 0 0 0-13 2 4 4 0 0 0 1 8z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 4l20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<article data-lang="ja" lang="ja">
+  <h1>利用規約</h1>
+  <p class="date">制定日：2026年12月3日</p>
+  
+  <p>この利用規約（以下「本規約」）は、Utsuran 運営事務局（以下「運営者」）が提供するiOSアプリ「Utsuran」（海外版の名称は「BlurGuard」。以下あわせて「本アプリ」）の利用条件を定めるものです。本アプリを利用する方（以下「ユーザー」）は、本規約に同意したうえで本アプリを利用してください。</p>
+  <h2>第1条（適用）</h2>
+  <p>1. 本規約は、本アプリの利用に関する運営者とユーザーとの間の一切の関係に適用されます。</p>
+  <p>2. 運営者が本アプリ内やサポートページで別途定めるルールや説明は、本規約の一部を構成します。</p>
+  <p>3. 本アプリをApp Storeから入手した場合、Appleが定める「使用許諾契約（Licensed Application End User License Agreement）」も適用されます。本規約とAppleの使用許諾契約の内容が異なる場合、本アプリの利用に関しては本規約が優先します。ただし、Appleの使用許諾契約のうち、Appleの権利を定める部分はこの限りではありません。</p>
+  <h2>第2条（本アプリの内容）</h2>
+  <p>1. 本アプリは、ユーザーが選んだ写真から、顔、瞳への映り込み、文字、窓・画面などの矩形、QRコード・バーコードなど、身元や居場所の特定につながるおそれのある部分をAIで検出し、ぼかし・モザイク・塗りつぶしで加工したうえで、位置情報（GPS）、撮影日時、機種情報などのメタデータ（Exif等）を含まない新しい画像として書き出す機能を提供します。</p>
+  <p>2. 写真の解析、加工、メタデータの削除は、すべてユーザーの端末内で行われます。本アプリが写真、画像、解析結果、検出した枠のデータ、読み取った文字を、運営者のサーバーや第三者に送信することはありません。</p>
+  <p>3. AIによる検出の精度は、無料プラン・Standardプラン・Proプランのいずれでも同じです。プランによって異なるのは、1か月に書き出せる枚数と、使える加工方法などの機能です。</p>
+  <h2>第3条（AIによる検出の限界とユーザーによる最終確認）</h2>
+  <p>1. 本アプリのAIによる自動検出は、ユーザーの確認作業を補助するための機能です。運営者は、写真に含まれるすべての顔、文字、映り込み、位置情報その他の情報を検出できること、また、加工した画像をSNSなどで公開した際に身元や居場所が特定されないことを保証しません。</p>
+  <p>2. 特に、次のようなものは検出されないことがあります。</p>
+  <ul>
+  <li class="sub">マスクやサングラスを着けた顔、横向きの顔、一部が隠れた顔、小さく写った顔</li>
+  <li class="sub">ガラス、鏡、瞳、水面、金属などへの反射や映り込み</li>
+  <li class="sub">背景の小さな文字、手書きの文字、斜めや暗い場所で写った文字、装飾的な書体の文字</li>
+  <li class="sub">建物、景色、制服、持ち物など、文字や顔ではないものから場所や人物がわかる情報</li>
+  </ul>
+  <p>3. 本アプリは、書き出しの前に、加工結果のプレビューと保護した項目の件数などを確認画面に表示します。ユーザーは、この確認画面で加工結果を確認し、必要に応じて編集画面に戻って修正したうえで、保存や共有（以下「書き出し」）を行うものとします。</p>
+  <p>4. ユーザーは、自動検出で「隠す」になっていた範囲を手動で解除したり、手動で範囲を追加したりできます。手動で解除した範囲は加工されずに書き出されます。</p>
+  <p>5. 加工した画像を公開するか、誰に共有するかの判断と、その結果についての責任は、ユーザー自身にあります。</p>
+  <p>6. 本アプリは元の写真を変更しません。元の写真には位置情報などのメタデータや加工前の内容が残っているため、公開や共有には本アプリで書き出した画像を使ってください。</p>
+  <h2>第4条（利用料金とサブスクリプション）</h2>
+  <p>1. 本アプリは無料でダウンロードでき、無料プランでは1か月に15枚まで画像を書き出せます。</p>
+  <p>2. 有料プラン（Standardプラン・Proプラン）は、Appleの「App内課金」による自動更新サブスクリプションとして提供されます。各プランの料金、期間、1か月に書き出せる枚数（Standardプランは300枚、Proプランは2,000枚）は、本アプリ内とApp Storeに表示します。</p>
+  <p>3. 料金の支払いはAppleが定める方法で行われ、購入の確定時にユーザーのApple Accountに請求されます。運営者がクレジットカード番号などの決済情報を受け取ったり保管したりすることはありません。</p>
+  <p>4. サブスクリプションは、現在の期間が終わる24時間前までに解約しない限り、同じ期間・料金で自動的に更新されます。解約や管理は、iPhoneの「設定」→ユーザー名→「サブスクリプション」から行えます。</p>
+  <p>5. 返金はAppleの定める方針に従って、Appleが対応します。運営者が直接返金を行うことはできません。</p>
+  <p>6. 書き出せる枚数は毎月1日に0枚に戻り、使わなかった分は翌月に繰り越されません。同じ加工結果を保存と共有の両方に使った場合は、1枚として数えます。</p>
+  <p>7. 運営者は、料金、書き出せる枚数、プランの内容を変更することがあります。料金の変更は、Appleの定める手続きに従って事前にお知らせします。</p>
+  <p>8. 「24時間スタンダードパス」は、自動更新されない買い切りの購入です。購入から24時間、Standardプランと同じ加工方法を使え、最大100枚まで画像を書き出せます。有効期間中に追加で購入すると、有効期間が24時間、書き出せる枚数が100枚延長されます。期限が過ぎると、使わなかった枚数は失効します。このパスは「購入を復元」の対象になりません。</p>
+  <h2>第5条（禁止事項）</h2>
+  <p>ユーザーは、本アプリの利用にあたり、次の行為をしてはなりません。</p>
+  <ul>
+  <li>法令や公序良俗に違反する行為、犯罪行為に関連する行為</li>
+  <li>他人の著作権、肖像権、プライバシーその他の権利を侵害する行為</li>
+  <li>撮影や公開について本人の同意を得ていない他人の画像を、その人の権利を害する方法で扱う行為</li>
+  <li>本アプリを改変、リバースエンジニアリング、逆コンパイル、逆アセンブルする行為（法令で認められる範囲を除きます）</li>
+  <li>書き出せる枚数の制限や有料機能の制限を、不正な方法で回避しようとする行為</li>
+  <li>本アプリを、運営者の許可なく第三者に販売、貸与、再配布する行為</li>
+  <li>運営者や第三者に不利益や損害を与える行為</li>
+  <li>その他、運営者が不適切と合理的に判断する行為</li>
+  </ul>
+  <h2>第6条（知的財産権）</h2>
+  <p>1. 本アプリに関する著作権その他の知的財産権は、運営者または正当な権利を持つ第三者に帰属します。運営者は、ユーザーに対し、本規約に従って本アプリを個人的に利用するための、譲渡できない非独占的な権利を許諾します。</p>
+  <p>2. ユーザーが本アプリで加工した画像の権利は、元の写真について権利を持つ人に帰属します。運営者がその画像について権利を取得することはありません。</p>
+  <h2>第7条（サービスの変更・中断・終了）</h2>
+  <p>1. 運営者は、ユーザーへの事前の通知なく、本アプリの機能を変更、追加、削除することがあります。</p>
+  <p>2. 運営者は、本アプリの提供を終了することがあります。その場合は、本アプリ内やApp Storeなどで、できるだけ事前にお知らせします。</p>
+  <h2>第8条（保証の否認）</h2>
+  <p>運営者は、本アプリが、ユーザーの特定の目的に適合すること、期待する機能・正確性・有用性を持つこと、不具合やエラーが生じないこと、すべての端末やiOSのバージョンで動作することについて、明示・黙示を問わず保証しません。</p>
+  <h2>第9条（免責と責任の制限）</h2>
+  <p>1. 運営者は、本アプリに関してユーザーに生じた損害について、運営者の故意または重過失による場合を除き、一切の責任を負いません。</p>
+  <p>2. 前項の規定にかかわらず、運営者とユーザーとの間の契約が消費者契約法に定める消費者契約となる場合など、法令により前項の規定が適用されない場合には、運営者は、運営者の過失（重過失を除きます）による債務不履行または不法行為によってユーザーに生じた損害を賠償します。ただし、この場合の賠償額は、損害が発生した月を含む過去12か月間にユーザーが本アプリについて支払った利用料金の総額（その総額が1,000円に満たない場合は1,000円）を上限とします。</p>
+  <p>3. 運営者の故意または重過失による損害については、前2項の制限は適用されません。</p>
+  <h2>第10条（未成年の方の利用）</h2>
+  <p>未成年の方は、親権者など法定代理人の同意を得たうえで本アプリを利用してください。有料プランを購入する場合も同様です。</p>
+  <h2>第11条（Appleに関する事項）</h2>
+  <p>1. 本規約は運営者とユーザーとの間で結ばれるものであり、Apple Inc.（以下「Apple」）は本規約の当事者ではありません。本アプリとその内容についての責任は、Appleではなく運営者が負います。</p>
+  <p>2. Appleは、本アプリの保守やサポートを提供する義務を負いません。</p>
+  <p>3. 本アプリが適用される保証に適合しない場合、ユーザーはAppleに通知することができ、Appleは本アプリの購入代金を返金することがあります。法令で認められる最大限の範囲で、Appleは本アプリに関してその他の保証義務を負いません。</p>
+  <p>4. 本アプリに関する請求（製造物責任、法令や規制への不適合、消費者保護法令に基づく請求を含みます）や、本アプリが第三者の知的財産権を侵害しているという請求への対応は、Appleではなく運営者が行います。</p>
+  <p>5. ユーザーは、米国政府の禁輸措置の対象国に所在しておらず、米国政府が指定する取引禁止対象者のリストに掲載されていないことを表明し、保証します。</p>
+  <p>6. Appleとその子会社は本規約の第三受益者であり、ユーザーが本規約に同意した時点で、ユーザーに対して本規約を執行する権利を持ちます。</p>
+  <h2>第12条（本規約の変更）</h2>
+  <p>1. 運営者は、法令の変更や本アプリの内容の変更などに合わせて、本規約を変更することがあります。</p>
+  <p>2. 本規約を変更する場合は、変更後の内容と効力が生じる日を、本アプリ内やサポートページで事前にお知らせします。重要な変更の場合は、本アプリ内で改めて同意をお願いすることがあります。</p>
+  <p>3. 変更の効力が生じた日以降にユーザーが本アプリを利用した場合、変更後の本規約に同意したものとみなします。</p>
+  <h2>第13条（準拠法と裁判管轄）</h2>
+  <p>1. 本規約は日本法に従って解釈されます。</p>
+  <p>2. 本アプリに関して運営者とユーザーとの間で紛争が生じた場合は、東京地方裁判所を第一審の専属的合意管轄裁判所とします。ただし、法令に別の定めがある場合はそれに従います。</p>
+  <h2>第14条（お問い合わせ）</h2>
+  <p>本規約や本アプリについてのお問い合わせは、サポートページ（<a href="https://utsuran-app.github.io/support.html">https://utsuran-app.github.io/support.html</a>）のお問い合わせフォームからご連絡ください。</p>
+  <p class="note">以上</p>
+</article>
+  <article data-lang="en" lang="en">
+  <h1>Terms of Use</h1>
+  <p class="date">Effective date: December 3, 2026</p>
+  
+  <p>These Terms of Use (the "Terms") set out the conditions for using the iOS app "BlurGuard" (called "Utsuran" in Japan; together, the "App"), provided by the Utsuran operator ("we", "us" or "our"). By using the App, you agree to these Terms. If you do not agree, please do not use the App.</p>
+  <h2>1. Scope</h2>
+  <p>1. These Terms govern the relationship between you and us regarding your use of the App.</p>
+  <p>2. Any additional rules or explanations we publish in the App or on our support page form part of these Terms.</p>
+  <p>3. If you obtained the App from the App Store, Apple's Licensed Application End User License Agreement (the "Apple EULA") also applies. If these Terms and the Apple EULA conflict, these Terms prevail with respect to your use of the App, except for the provisions of the Apple EULA that protect Apple's rights.</p>
+  <h2>2. What the App Does</h2>
+  <p>1. The App uses AI to find parts of a photo you select that could reveal who you are or where you are, such as faces, reflections in eyes, text, rectangular areas like windows and screens, and QR codes or barcodes. It hides them with blur, mosaic or a solid fill, and exports a new image without metadata such as GPS location, capture date and camera model (Exif and similar data).</p>
+  <p>2. All analysis, editing and metadata removal happen on your device. The App never sends your photos, images, analysis results, detected areas or recognized text to our servers or to any third party.</p>
+  <p>3. AI detection accuracy is the same on the Free, Standard and Pro plans. The plans differ only in the number of images you can export each month and in features such as the available erase styles.</p>
+  <h2>3. Limits of AI Detection and Your Final Check</h2>
+  <p>1. AI detection is a tool to help you check your photos. We do not guarantee that the App will find every face, text, reflection, piece of location data or other information in a photo, or that no one will be able to identify you or your location after you post an edited image online.</p>
+  <p>2. The App may miss, in particular:</p>
+  <ul>
+  <li class="sub">faces wearing masks or sunglasses, faces seen from the side, partly hidden faces and small faces</li>
+  <li class="sub">reflections in glass, mirrors, eyes, water, metal and similar surfaces</li>
+  <li class="sub">small text in the background, handwriting, text photographed at an angle or in low light, and decorative fonts</li>
+  <li class="sub">things other than text and faces that can reveal a place or person, such as buildings, scenery, uniforms or belongings</li>
+  </ul>
+  <p>3. Before you export, the App shows a review screen with a preview of the edited image and information such as the number of protected items. You agree to check the result on this screen, go back and edit it if needed, and only then save or share the image ("export").</p>
+  <p>4. You can turn off areas that the App marked to hide, and you can add areas by hand. Areas you turn off are exported without editing.</p>
+  <p>5. You alone decide whether to post an edited image and whom to share it with, and you are responsible for the results of that decision.</p>
+  <p>6. The App does not change your original photo. The original still contains its metadata and unedited content, so always post or share the image exported by the App.</p>
+  <h2>4. Fees and Subscriptions</h2>
+  <p>1. The App is free to download. On the Free plan you can export up to 15 images per month.</p>
+  <p>2. The paid plans (Standard and Pro) are auto-renewable subscriptions sold through Apple's In-App Purchase. The price, period and monthly export limit of each plan (300 images on Standard, 2,000 images on Pro) are shown in the App and on the App Store.</p>
+  <p>3. Payment is charged to your Apple Account at confirmation of purchase, using the methods Apple provides. We never receive or store your credit card number or other payment details.</p>
+  <p>4. Subscriptions renew automatically for the same period and price unless cancelled at least 24 hours before the end of the current period. You can manage or cancel your subscription in Settings → your name → Subscriptions on your iPhone.</p>
+  <p>5. Refunds are handled by Apple under Apple's policies. We cannot issue refunds directly.</p>
+  <p>6. Export counts reset to zero on the 1st of each month, and unused exports do not carry over. Saving and sharing the same edited image counts as one export.</p>
+  <p>7. We may change prices, export limits and plan features. We will give advance notice of price changes in accordance with Apple's procedures.</p>
+  <p>8. The "24-Hour Standard Pass" is a one-time purchase that does not renew automatically. For 24 hours after purchase, you can use the same erase styles as the Standard plan and export up to 100 images. Buying another pass while one is active adds 24 hours and 100 exports. Unused exports expire when the pass ends. The pass cannot be restored with "Restore Purchases".</p>
+  <h2>5. Prohibited Conduct</h2>
+  <p>When using the App, you must not:</p>
+  <ul>
+  <li>break any law or public order, or act in connection with any crime</li>
+  <li>infringe anyone's copyright, portrait rights, privacy or other rights</li>
+  <li>handle images of other people who have not agreed to being photographed or published in a way that harms their rights</li>
+  <li>modify, reverse engineer, decompile or disassemble the App, except as permitted by law</li>
+  <li>try to get around export limits or paid-feature restrictions by improper means</li>
+  <li>sell, rent or redistribute the App to others without our permission</li>
+  <li>cause loss or damage to us or to others</li>
+  <li>do anything else we reasonably consider inappropriate</li>
+  </ul>
+  <h2>6. Intellectual Property</h2>
+  <p>1. Copyright and other intellectual property rights in the App belong to us or to the third parties who own them. We grant you a non-transferable, non-exclusive right to use the App for personal purposes in accordance with these Terms.</p>
+  <p>2. Rights in images you edit with the App belong to whoever holds the rights in the original photo. We acquire no rights in those images.</p>
+  <h2>7. Changes, Suspension and Discontinuation</h2>
+  <p>1. We may change, add or remove features of the App without prior notice.</p>
+  <p>2. We may stop providing the App. If we do, we will try to give advance notice in the App, on the App Store or elsewhere.</p>
+  <h2>8. Disclaimer of Warranties</h2>
+  <p>We make no warranty, express or implied, that the App will suit your particular purpose, have the functions, accuracy or usefulness you expect, be free of bugs or errors, or work on every device and iOS version.</p>
+  <h2>9. Limitation of Liability</h2>
+  <p>1. We are not liable for any damage you suffer in connection with the App, except where the damage is caused by our intent or gross negligence.</p>
+  <p>2. Where applicable law does not allow paragraph 1 to apply (for example, where your contract with us is a consumer contract under consumer protection law), we will compensate you for damage caused by our breach of contract or tort due to our negligence (other than gross negligence). In that case, our total liability is limited to the total fees you paid for the App during the 12 months up to and including the month in which the damage occurred (or 1,000 Japanese yen, if that total is less).</p>
+  <p>3. The limits in paragraphs 1 and 2 do not apply to damage caused by our intent or gross negligence.</p>
+  <p>4. Nothing in these Terms limits any rights you have under mandatory consumer protection laws of the country where you live.</p>
+  <h2>10. Minors</h2>
+  <p>If you are a minor, please use the App, and buy any paid plan, only with the consent of a parent or legal guardian.</p>
+  <h2>11. Apple</h2>
+  <p>1. These Terms are between you and us, not Apple Inc. ("Apple"). We, not Apple, are solely responsible for the App and its content.</p>
+  <p>2. Apple has no obligation to provide maintenance or support for the App.</p>
+  <p>3. If the App fails to conform to any applicable warranty, you may notify Apple, and Apple may refund the purchase price of the App. To the maximum extent permitted by law, Apple has no other warranty obligation with respect to the App.</p>
+  <p>4. We, not Apple, are responsible for addressing any claims relating to the App, including product liability claims, claims that the App fails to meet legal or regulatory requirements, claims under consumer protection laws, and claims that the App infringes a third party's intellectual property rights.</p>
+  <p>5. You represent and warrant that you are not located in a country subject to a U.S. Government embargo and that you are not listed on any U.S. Government list of prohibited or restricted parties.</p>
+  <p>6. Apple and its subsidiaries are third-party beneficiaries of these Terms, and once you accept these Terms, Apple has the right to enforce them against you.</p>
+  <h2>12. Changes to These Terms</h2>
+  <p>1. We may change these Terms, for example to reflect changes in law or in the App.</p>
+  <p>2. We will announce the new Terms and their effective date in advance in the App or on our support page. For important changes, we may ask you to agree again in the App.</p>
+  <p>3. If you use the App on or after the effective date, you are deemed to have agreed to the changed Terms.</p>
+  <h2>13. Governing Law and Jurisdiction</h2>
+  <p>1. These Terms are governed by the laws of Japan.</p>
+  <p>2. The Tokyo District Court has exclusive jurisdiction in the first instance over any dispute between you and us relating to the App, unless the law provides otherwise.</p>
+  <h2>14. Contact</h2>
+  <p>For questions about these Terms or the App, please use the contact form on our support page: <a href="https://utsuran-app.github.io/support.html">https://utsuran-app.github.io/support.html</a></p>
+</article>
+<footer class="note" style="margin-top:40px"><a href="./">Utsuran / BlurGuard</a> · <a href="privacy.html">プライバシーポリシー / Privacy Policy</a> · <a href="support.html">サポート / Support</a></footer>
+</main>
+<script>
+{
+  const set = (lang) => {
+    for (const a of document.querySelectorAll('[data-lang]')) a.classList.toggle('on', a.dataset.lang === lang);
+    for (const b of document.querySelectorAll('[data-set]')) b.setAttribute('aria-pressed', String(b.dataset.set === lang));
+    document.documentElement.lang = lang;
+    document.title = lang === 'ja' ? 'Utsuran 利用規約' : 'BlurGuard Terms of Use';
+  };
+  const initial = () => {
+    const h = location.hash.slice(1);
+    if (h === 'ja' || h === 'en') return h;
+    return (navigator.language || 'ja').toLowerCase().startsWith('ja') ? 'ja' : 'en';
+  };
+  for (const b of document.querySelectorAll('[data-set]')) {
+    b.addEventListener('click', () => { set(b.dataset.set); try { history.replaceState(null, '', '#' + b.dataset.set); } catch (e) {} });
+  }
+  window.addEventListener('hashchange', () => set(initial()));
+  set(initial());
+}
+</script>
+</body>
+</html>
