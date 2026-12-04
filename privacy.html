@@ -13,11 +13,11 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181c,#eceef1);--mute:light-dark(#5b6270,#a3a9b5);--line:light-dark(#e3e6ea,#2a2e35);--acc:light-dark(#0a66d8,#5aa2ff);--soft:light-dark(#f2f6fc,#18202c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Apple SD Gothic Neo","Noto Sans KR","PingFang TC","Noto Sans TC","Segoe UI",sans-serif;overflow-x:clip}
 main{max-width:720px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,16px) 64px}
 header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:28px}
 .app{font-weight:700;font-size:15px;color:var(--mute)}
-.lang{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:999px}
+.lang{display:flex;flex-wrap:wrap;gap:4px;background:var(--soft);padding:4px;border-radius:999px}
 .lang button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:8px 16px;border-radius:999px;min-height:40px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--acc);color:#fff}
 .lang button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -44,6 +44,7 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 [data-lang].on{display:block}
 @media(max-width:600px){.flow{grid-template-columns:1fr;text-align:center}.arr{transform:rotate(90deg);justify-self:center}
   table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
+[lang=ko]{word-break:keep-all;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -53,6 +54,8 @@ th{font-size:13px;color:var(--mute);font-weight:600}
   <div class="lang" role="group" aria-label="Language">
     <button type="button" id="btn-ja" data-set="ja">日本語</button>
     <button type="button" id="btn-en" data-set="en">English</button>
+    <button type="button" id="btn-ko" data-set="ko">한국어</button>
+    <button type="button" id="btn-zh-Hant" data-set="zh-Hant">繁體中文</button>
   </div>
 </header>
 
@@ -65,7 +68,7 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 
 <article data-lang="ja" lang="ja">
   <h1>プライバシーポリシー</h1>
-  <p class="date">制定日：2026年12月3日</p>
+  <p class="date">制定日：2026年12月3日<br>改定日：2026年12月4日</p>
   <div class="flow" aria-label="写真の処理の流れ">
     <div class="node"><svg><use href="#i-photo"/></svg>選んだ写真</div>
     <div class="arr" aria-hidden="true">→</div>
@@ -77,37 +80,38 @@ th{font-size:13px;color:var(--mute);font-weight:600}
   <p>Utsuran 運営事務局（以下「運営者」）は、iOSアプリ「Utsuran」（海外版の名称は「BlurGuard」。以下あわせて「本アプリ」）における利用者（以下「ユーザー」）の情報の取扱いについて、次のとおり定めます。</p>
   <h2>1. 基本方針</h2>
   <p>本アプリは、写真を「身元や居場所が特定されない状態」にするためのアプリです。そのため、写真の解析、加工、メタデータの削除をすべてユーザーの端末内で行い、写真や解析結果を運営者のサーバーや第三者に送信しない設計にしています。本アプリにはアカウント登録の仕組みがなく、広告や行動分析のためのツールも組み込んでいません。</p>
+  <p>追加のスタンプパックを選んでダウンロードした場合に限り、本アプリはスタンプの画像をAppleのサーバー（App Storeのオンデマンドリソース）から受け取ります。このとき写真や利用状況を送ることはありません。</p>
   <h2>2. 運営者が取得しない情報</h2>
   <p>運営者は、本アプリを通じて次の情報を取得しません。</p>
   <ul>
-  <li>写真、加工した画像、写真に含まれる位置情報などのメタデータ</li>
-  <li>AIによる解析結果、検出した枠のデータ、写真から読み取った文字</li>
-  <li>氏名、メールアドレス、電話番号などのアカウント情報（本アプリにはアカウント登録がありません）</li>
-  <li>広告識別子（IDFA）、端末の位置情報、連絡先</li>
-  <li>アプリ内での操作履歴などの行動データ（分析ツールや広告ツールを使用していません）</li>
+  <li class="sub">写真、加工した画像、写真に含まれる位置情報などのメタデータ</li>
+  <li class="sub">AIによる解析結果、検出した枠のデータ、写真から読み取った文字</li>
+  <li class="sub">氏名、メールアドレス、電話番号などのアカウント情報（本アプリにはアカウント登録がありません）</li>
+  <li class="sub">広告識別子（IDFA）、端末の位置情報、連絡先</li>
+  <li class="sub">アプリ内での操作履歴などの行動データ（分析ツールや広告ツールを使用していません）</li>
   </ul>
   <h2>3. 端末内だけで扱う情報</h2>
   <p>次の情報は、ユーザーの端末内でのみ扱い、外部に送信しません。</p>
   <ul>
-  <li><strong>ユーザーが選んだ写真</strong>：写真の選択にはiOS標準の写真ピッカーを使います。本アプリがアクセスできるのはユーザーが選んだ写真だけで、写真ライブラリ全体にはアクセスしません。</li>
-  <li><strong>解析結果</strong>：顔、瞳、文字、矩形、QRコード・バーコードの検出結果、読み取った文字、写真のメタデータの有無の確認結果は、編集中だけ端末のメモリ上で使い、編集を終えると破棄します。</li>
-  <li><strong>書き出した画像</strong>：ユーザーが「写真に保存」を選んだ場合は端末の写真ライブラリに、「共有」を選んだ場合はユーザーが選んだ共有先に渡されます。写真ライブラリへの保存には「写真の追加のみ」の許可を使い、ライブラリ内の他の写真を読み取ることはありません。</li>
+  <li class="sub"><strong>ユーザーが選んだ写真</strong>：写真の選択にはiOS標準の写真ピッカーを使います。本アプリがアクセスできるのはユーザーが選んだ写真だけで、写真ライブラリ全体にはアクセスしません。</li>
+  <li class="sub"><strong>解析結果</strong>：顔、瞳、文字、矩形、QRコード・バーコードの検出結果、読み取った文字、写真のメタデータの有無の確認結果は、編集中だけ端末のメモリ上で使い、編集を終えると破棄します。</li>
+  <li class="sub"><strong>書き出した画像</strong>：ユーザーが「写真に保存」を選んだ場合は端末の写真ライブラリに、「共有」を選んだ場合はユーザーが選んだ共有先に渡されます。写真ライブラリへの保存には「写真の追加のみ」の許可を使い、ライブラリ内の他の写真を読み取ることはありません。</li>
   </ul>
   <h2>4. 端末とiCloudに保存される情報</h2>
   <p>本アプリは、書き出し枚数の制限と24時間スタンダードパスを正しく管理するため、次の利用状況を端末のキーチェーンに保存します。また、ユーザーがiCloudにサインインしている場合は、同じApple Accountの端末間で同期するため、AppleのiCloud（キーと値のストレージ）にも保存します。</p>
   <ul>
-  <li>集計している年月</li>
-  <li>その月に書き出した枚数</li>
-  <li>これまでに保護した項目の累計件数</li>
-  <li>24時間スタンダードパスの有効期限と、パスで書き出した枚数</li>
+  <li class="sub">集計している年月</li>
+  <li class="sub">その月に書き出した枚数</li>
+  <li class="sub">これまでに保護した項目の累計件数</li>
+  <li class="sub">24時間スタンダードパスの有効期限と、パスで書き出した枚数</li>
   </ul>
   <p>これらの情報には、写真や画像の内容、氏名などの個人を識別する情報は含まれません。iCloudに保存された情報はAppleが管理するユーザー本人のiCloudに保存され、運営者がアクセスすることはできません。このほか、利用規約への同意状況などのアプリの設定を、端末内に保存します。</p>
   <h2>5. 課金に関する情報</h2>
   <p>有料プランの購入と支払いは、AppleのApp内課金（StoreKit）を通じて行われます。</p>
   <ul>
-  <li>クレジットカード番号などの決済情報はAppleが取り扱い、運営者が受け取ったり保管したりすることはありません。</li>
-  <li>本アプリは、どのプランを利用中かを判断するため、Appleから購入に関する情報（購入したプラン、購入日、有効期限、取引ID など）を端末内で受け取って確認します。この情報を運営者のサーバーに送信することはありません。</li>
-  <li>運営者は、Appleから売上の集計レポートを受け取りますが、そこにユーザー個人を特定できる決済情報は含まれません。</li>
+  <li class="sub">クレジットカード番号などの決済情報はAppleが取り扱い、運営者が受け取ったり保管したりすることはありません。</li>
+  <li class="sub">本アプリは、どのプランを利用中かを判断するため、Appleから購入に関する情報（購入したプラン、購入日、有効期限、取引ID など）を端末内で受け取って確認します。この情報を運営者のサーバーに送信することはありません。</li>
+  <li class="sub">運営者は、Appleから売上の集計レポートを受け取りますが、そこにユーザー個人を特定できる決済情報は含まれません。</li>
   </ul>
   <p>Appleによる情報の取扱いについては、Appleのプライバシーポリシー（<a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a>）をご確認ください。</p>
   <h2>6. Appleから提供される情報</h2>
@@ -115,9 +119,9 @@ th{font-size:13px;color:var(--mute);font-weight:600}
   <h2>7. お問い合わせで取得する情報</h2>
   <p>ユーザーがサポートページのお問い合わせフォーム（Googleフォームを使用しています）から問い合わせた場合、運営者は、ユーザーが入力したメールアドレスやお問い合わせの内容を受け取ります。</p>
   <ul>
-  <li>これらの情報は、お問い合わせへの回答と、本アプリの改善のためだけに使います。</li>
-  <li>対応が完了し、保管する必要がなくなった時点で削除します（目安として対応完了から1年以内）。</li>
-  <li>フォームの送信にはGoogleのサービスを使うため、Googleのプライバシーポリシー（<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>）も適用されます。</li>
+  <li class="sub">これらの情報は、お問い合わせへの回答と、本アプリの改善のためだけに使います。</li>
+  <li class="sub">対応が完了し、保管する必要がなくなった時点で削除します（目安として対応完了から1年以内）。</li>
+  <li class="sub">フォームの送信にはGoogleのサービスを使うため、Googleのプライバシーポリシー（<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>）も適用されます。</li>
   </ul>
   <h2>8. 第三者への提供</h2>
   <p>運営者は、お問い合わせで受け取った情報を、ユーザーの同意がある場合または法令に基づく場合を除き、第三者に提供しません。</p>
@@ -128,17 +132,17 @@ th{font-size:13px;color:var(--mute);font-weight:600}
   <h2>11. 安全管理</h2>
   <p>運営者は、お問い合わせで受け取った情報について、アクセスできる人を限定するなど、漏えいや紛失を防ぐための適切な措置を講じます。</p>
   <h2>12. ユーザーの権利</h2>
-  <p>ユーザーは、運営者が保有するご自身の情報（お問い合わせで送られた情報）について、開示、訂正、利用停止、削除を求めることができます。ご希望の場合は、下記のお問い合わせ窓口までご連絡ください。なお、写真や解析結果、利用状況のデータは運営者が保有していないため、運営者から開示や削除を行うことはできません。アプリの設定などの端末内の情報は、本アプリを削除すると消去されます。ただし、キーチェーンに保存した利用状況（上記4）は、書き出し枚数の制限を正しく保つため、本アプリを削除した後も端末に残ります。iCloudに保存された利用状況は、ユーザーのiCloudの設定から管理できます。</p>
+  <p>ユーザーは、運営者が保有するご自身の情報（お問い合わせで送られた情報）について、開示、訂正、利用停止、削除を求めることができます。ご希望の場合は、下記のお問い合わせ窓口までご連絡ください。ご本人であることを確認するため、お問い合わせの際に使われたメールアドレスからのご連絡をお願いするなど、確認の手続きをとることがあります。また、法令に基づいて保管する必要がある場合など、削除などのご希望に応じられないことがあります。なお、写真や解析結果、利用状況のデータは運営者が保有していないため、運営者から開示や削除を行うことはできません。アプリの設定などの端末内の情報は、本アプリを削除すると消去されます。ただし、キーチェーンに保存した利用状況（上記4）は、書き出し枚数の制限を正しく保つため、本アプリを削除した後も端末に残ります。iCloudに保存された利用状況は、ユーザーのiCloudの設定から管理できます。</p>
   <h2>13. このポリシーの変更</h2>
   <p>運営者は、法令の変更や本アプリの機能の変更に合わせて、このポリシーを変更することがあります。重要な変更を行う場合は、本アプリ内やサポートページで事前にお知らせします。</p>
   <h2>14. お問い合わせ窓口</h2>
   <p>Utsuran 運営事務局</p>
   <p>お問い合わせフォーム：サポートページ（<a href="https://utsuran-app.github.io/support.html">https://utsuran-app.github.io/support.html</a>）からご連絡ください。</p>
-  <p class="note">以上</p>
+  <p>以上</p>
 </article>
   <article data-lang="en" lang="en">
   <h1>Privacy Policy</h1>
-  <p class="date">Effective date: December 3, 2026</p>
+  <p class="date">Effective date: December 3, 2026<br>Last updated: December 4, 2026</p>
   <div class="flow" aria-label="How your photo is processed">
     <div class="node"><svg><use href="#i-photo"/></svg>Your photo</div>
     <div class="arr" aria-hidden="true">→</div>
@@ -150,37 +154,38 @@ th{font-size:13px;color:var(--mute);font-weight:600}
   <p>This Privacy Policy explains how the Utsuran operator ("we", "us" or "our") handles information about users of the iOS app "BlurGuard" (called "Utsuran" in Japan; together, the "App").</p>
   <h2>1. Our Approach</h2>
   <p>The App exists to make photos safe to share without revealing who or where you are. That is why all analysis, editing and metadata removal happen on your device, and the App is designed never to send your photos or analysis results to our servers or to any third party. The App has no account sign-up and contains no advertising or analytics tools.</p>
+  <p>Only when you choose to download an additional stamp pack does the App receive the stamp images from Apple's servers (App Store On-Demand Resources). Your photos and usage information are not sent when this happens.</p>
   <h2>2. Information We Do Not Collect</h2>
   <p>Through the App, we do not collect:</p>
   <ul>
-  <li>your photos, edited images, or the location data and other metadata in your photos</li>
-  <li>AI analysis results, detected areas, or text recognized in your photos</li>
-  <li>account information such as your name, email address or phone number (the App has no accounts)</li>
-  <li>your advertising identifier (IDFA), device location or contacts</li>
-  <li>usage or behavioral data, such as what you do in the App (we use no analytics or advertising tools)</li>
+  <li class="sub">your photos, edited images, or the location data and other metadata in your photos</li>
+  <li class="sub">AI analysis results, detected areas, or text recognized in your photos</li>
+  <li class="sub">account information such as your name, email address or phone number (the App has no accounts)</li>
+  <li class="sub">your advertising identifier (IDFA), device location or contacts</li>
+  <li class="sub">usage or behavioral data, such as what you do in the App (we use no analytics or advertising tools)</li>
   </ul>
   <h2>3. Information Handled Only on Your Device</h2>
   <p>The following information is handled only on your device and is never sent anywhere:</p>
   <ul>
-  <li><strong>Photos you select</strong>: The App uses the standard iOS photo picker. The App can access only the photos you choose, not your whole photo library.</li>
-  <li><strong>Analysis results</strong>: Detected faces, eyes, text, rectangles and QR codes or barcodes, recognized text, and the check for metadata in your photo are kept in memory only while you edit and are discarded when you finish.</li>
-  <li><strong>Exported images</strong>: When you choose "Save to Photos", the image is saved to your photo library; when you choose "Share", it is handed to the destination you pick. Saving uses "Add Photos Only" permission, so the App cannot read other photos in your library.</li>
+  <li class="sub"><strong>Photos you select</strong>: The App uses the standard iOS photo picker. The App can access only the photos you choose, not your whole photo library.</li>
+  <li class="sub"><strong>Analysis results</strong>: Detected faces, eyes, text, rectangles and QR codes or barcodes, recognized text, and the check for metadata in your photo are kept in memory only while you edit and are discarded when you finish.</li>
+  <li class="sub"><strong>Exported images</strong>: When you choose "Save to Photos", the image is saved to your photo library; when you choose "Share", it is handed to the destination you pick. Saving uses "Add Photos Only" permission, so the App cannot read other photos in your library.</li>
   </ul>
   <h2>4. Information Stored on Your Device and in iCloud</h2>
   <p>To apply export limits and the 24-Hour Standard Pass correctly, the App stores the following usage information in your device's Keychain. If you are signed in to iCloud, it is also stored in Apple's iCloud key-value storage so that it stays in sync across devices using the same Apple Account:</p>
   <ul>
-  <li>the month being counted</li>
-  <li>the number of images exported that month</li>
-  <li>the total number of items protected so far</li>
-  <li>the expiration time of a 24-Hour Standard Pass and the number of images exported with it</li>
+  <li class="sub">the month being counted</li>
+  <li class="sub">the number of images exported that month</li>
+  <li class="sub">the total number of items protected so far</li>
+  <li class="sub">the expiration time of a 24-Hour Standard Pass and the number of images exported with it</li>
   </ul>
   <p>This information contains no image content and nothing that identifies you, such as your name. Information stored in iCloud is kept in your own iCloud, managed by Apple, and we cannot access it. The App also stores app settings, such as whether you have accepted the Terms of Use, on your device.</p>
   <h2>5. Purchase Information</h2>
   <p>Paid plans are purchased and paid for through Apple's In-App Purchase (StoreKit).</p>
   <ul>
-  <li>Apple handles your credit card number and other payment details. We never receive or store them.</li>
-  <li>To determine which plan you are on, the App receives purchase information from Apple on your device (such as the plan purchased, purchase date, expiration date and transaction ID). The App does not send this information to our servers.</li>
-  <li>We receive aggregated sales reports from Apple, which do not include payment details that identify you.</li>
+  <li class="sub">Apple handles your credit card number and other payment details. We never receive or store them.</li>
+  <li class="sub">To determine which plan you are on, the App receives purchase information from Apple on your device (such as the plan purchased, purchase date, expiration date and transaction ID). The App does not send this information to our servers.</li>
+  <li class="sub">We receive aggregated sales reports from Apple, which do not include payment details that identify you.</li>
   </ul>
   <p>For how Apple handles your information, please see Apple's Privacy Policy: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></p>
   <h2>6. Information Provided by Apple</h2>
@@ -188,9 +193,9 @@ th{font-size:13px;color:var(--mute);font-weight:600}
   <h2>7. Information You Send Us When You Contact Us</h2>
   <p>If you contact us through the form on our support page (which uses Google Forms), we receive the email address and message you enter.</p>
   <ul>
-  <li>We use this information only to reply to you and to improve the App.</li>
-  <li>We delete it once we have finished handling your inquiry and no longer need it (as a guideline, within one year).</li>
-  <li>Because the form uses Google's services, Google's Privacy Policy also applies: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
+  <li class="sub">We use this information only to reply to you and to improve the App.</li>
+  <li class="sub">We delete it once we have finished handling your inquiry and no longer need it (as a guideline, within one year).</li>
+  <li class="sub">Because the form uses Google's services, Google's Privacy Policy also applies: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
   </ul>
   <h2>8. Sharing With Third Parties</h2>
   <p>We do not share the information you send us with third parties, except with your consent or where required by law. We do not sell or "share" personal information as those terms are defined under the California Consumer Privacy Act (CCPA).</p>
@@ -201,7 +206,7 @@ th{font-size:13px;color:var(--mute);font-weight:600}
   <h2>11. Security</h2>
   <p>We take appropriate measures, such as limiting who can access it, to protect the information you send us from leaks and loss.</p>
   <h2>12. Your Rights</h2>
-  <p>You may ask us to give you access to, correct, stop using or delete the information we hold about you (that is, information you sent through the contact form). Depending on where you live, you may have further rights under laws such as the EU/UK General Data Protection Regulation (GDPR) or the CCPA, including the right to object and the right to complain to a data protection authority. Where the GDPR applies, our legal basis for handling your inquiry is our legitimate interest in responding to you. To make a request, please contact us using the details below.</p>
+  <p>You may ask us to give you access to, correct, stop using or delete the information we hold about you (that is, information you sent through the contact form). Depending on where you live, you may have further rights under laws such as the EU/UK General Data Protection Regulation (GDPR) or the CCPA, including the right to object and the right to complain to a data protection authority. Where the GDPR applies, our legal basis for handling your inquiry is our legitimate interest in responding to you. To make a request, please contact us using the details below. To confirm your identity, we may ask you to contact us from the email address you used for your inquiry. We may be unable to delete information that we are required by law to keep.</p>
   <p>We do not hold your photos, analysis results or usage counts, so we cannot provide or delete them. App settings stored on your device are erased when you delete the App. However, the usage information stored in the Keychain (section 4) remains on the device after the App is deleted, so that export limits stay accurate. You can manage the usage information stored in iCloud in your iCloud settings.</p>
   <h2>13. Changes to This Policy</h2>
   <p>We may update this Policy to reflect changes in law or in the App. We will announce important changes in advance in the App or on our support page.</p>
@@ -209,7 +214,157 @@ th{font-size:13px;color:var(--mute);font-weight:600}
   <p>Utsuran operator</p>
   <p>Contact form: please use the form on our support page, <a href="https://utsuran-app.github.io/support.html">https://utsuran-app.github.io/support.html</a></p>
 </article>
-<footer class="note" style="margin-top:40px"><a href="./">Utsuran / BlurGuard</a> · <a href="terms.html">利用規約 / Terms of Use</a> · <a href="support.html">サポート / Support</a></footer>
+<article data-lang="ko" lang="ko">
+  <h1>개인정보 처리방침</h1>
+  <p class="date">제정일: 2026년 12월 3일<br>개정일: 2026년 12월 4일</p>
+  <div class="flow" aria-label="사진 처리 흐름">
+    <div class="node"><svg><use href="#i-photo"/></svg>선택한 사진</div>
+    <div class="arr" aria-hidden="true">→</div>
+    <div class="node dev"><svg><use href="#i-phone"/></svg>이 기기 안에서만<br>감지·편집</div>
+    <div class="arr" aria-hidden="true">→</div>
+    <div class="node"><svg><use href="#i-clean"/></svg>정보를 지운 이미지</div>
+  </div>
+  <p class="nocloud"><svg><use href="#i-nocloud"/></svg>이미지는 외부 서버로 전송되지 않습니다</p>
+  <p>본 개인정보 처리방침은 Utsuran 운영 사무국(이하 "운영자")이 iOS 앱 "BlurGuard"(일본에서의 명칭은 "Utsuran". 이하 둘을 합하여 "본 앱") 이용자의 정보를 어떻게 다루는지 설명합니다.</p>
+  <h2>1. 기본 방침</h2>
+  <p>본 앱은 이용자의 신원이나 위치가 드러나지 않도록 사진을 안심하고 공유할 수 있게 하기 위한 앱입니다. 그래서 분석, 편집, 메타데이터 삭제는 모두 이용자의 기기 안에서 이루어지며, 이용자의 사진이나 분석 결과를 운영자의 서버나 제3자에게 보내지 않도록 설계되어 있습니다. 본 앱에는 회원 가입이 없으며, 광고나 분석 도구도 포함되어 있지 않습니다.</p>
+  <p>이용자가 추가 스티커 팩을 직접 다운로드하는 경우에만, 본 앱은 Apple의 서버에서 스티커 이미지를 받습니다(App Store 주문형 리소스). 이때 이용자의 사진이나 이용 정보는 전송되지 않습니다.</p>
+  <h2>2. 수집하지 않는 정보</h2>
+  <p>운영자는 본 앱을 통해 다음 정보를 수집하지 않습니다.</p>
+  <ul>
+  <li>이용자의 사진, 편집한 이미지, 사진에 포함된 위치 정보 등의 메타데이터</li>
+  <li>AI 분석 결과, 감지된 영역, 사진에서 인식된 글자</li>
+  <li>이름, 이메일 주소, 전화번호 등의 계정 정보(본 앱에는 계정이 없습니다)</li>
+  <li>광고 식별자(IDFA), 기기의 위치 정보, 연락처</li>
+  <li>본 앱 안에서의 조작 등 이용·행동 데이터(분석 도구나 광고 도구를 사용하지 않습니다)</li>
+  </ul>
+  <h2>3. 기기 안에서만 다루는 정보</h2>
+  <p>다음 정보는 이용자의 기기 안에서만 다루어지며, 어디에도 전송되지 않습니다.</p>
+  <ul>
+  <li><strong>선택한 사진</strong>: 본 앱은 iOS 표준 사진 선택 화면을 사용합니다. 본 앱은 이용자가 선택한 사진에만 접근할 수 있으며, 사진 보관함 전체에는 접근할 수 없습니다.</li>
+  <li><strong>분석 결과</strong>: 감지된 얼굴, 눈, 글자, 사각형 영역, QR 코드나 바코드, 인식된 글자, 사진의 메타데이터 확인 결과는 편집하는 동안에만 메모리에 저장되며, 편집이 끝나면 폐기됩니다.</li>
+  <li><strong>내보낸 이미지</strong>: "사진에 저장"을 선택하면 사진 보관함에 저장되고, "공유"를 선택하면 이용자가 고른 공유 대상에 전달됩니다. 저장에는 "사진 추가만 허용" 권한을 사용하므로, 본 앱은 보관함의 다른 사진을 읽을 수 없습니다.</li>
+  </ul>
+  <h2>4. 기기와 iCloud에 저장하는 정보</h2>
+  <p>내보내기 한도와 24시간 스탠더드 패스를 올바르게 적용하기 위해, 본 앱은 다음 이용 정보를 기기의 키체인에 저장합니다. iCloud에 로그인되어 있는 경우, 같은 Apple 계정을 사용하는 기기 사이에서 동기화되도록 Apple의 iCloud 키-값 저장소에도 저장합니다.</p>
+  <ul>
+  <li>집계 대상 월</li>
+  <li>그 달에 내보낸 이미지 수</li>
+  <li>지금까지 가린 항목의 누적 수</li>
+  <li>24시간 스탠더드 패스의 만료 시각과 그 패스로 내보낸 이미지 수</li>
+  </ul>
+  <p>이 정보에는 이미지 내용이나 이름 등 이용자를 식별할 수 있는 정보가 포함되지 않습니다. iCloud에 저장되는 정보는 Apple이 관리하는 이용자 본인의 iCloud에 보관되며, 운영자는 접근할 수 없습니다. 또한 본 앱은 이용약관 동의 여부 등의 앱 설정을 기기에 저장합니다.</p>
+  <h2>5. 구입 정보</h2>
+  <p>유료 플랜의 구입과 결제는 Apple의 앱 내 구입(StoreKit)을 통해 이루어집니다.</p>
+  <ul>
+  <li>신용카드 번호 등의 결제 정보는 Apple이 처리합니다. 운영자는 이를 받거나 보관하지 않습니다.</li>
+  <li>이용 중인 플랜을 확인하기 위해, 본 앱은 기기에서 Apple로부터 구입 정보(구입한 플랜, 구입일, 만료일, 거래 ID 등)를 받습니다. 본 앱은 이 정보를 운영자의 서버로 보내지 않습니다.</li>
+  <li>운영자는 Apple로부터 집계된 판매 보고서를 받으며, 여기에는 이용자를 식별할 수 있는 결제 정보가 포함되지 않습니다.</li>
+  </ul>
+  <p>Apple의 정보 처리에 대해서는 Apple의 개인정보 처리방침을 확인해 주십시오: <a href="https://www.apple.com/kr/legal/privacy/">https://www.apple.com/kr/legal/privacy/</a></p>
+  <h2>6. Apple이 제공하는 정보</h2>
+  <p>이용자가 iPhone 설정에서 허용한 경우("앱 개발자와 공유" 등), Apple은 이용자를 식별할 수 없는 형태로 충돌 보고서와 이용 통계를 운영자에게 제공할 수 있습니다. 운영자는 이를 버그 수정과 본 앱 개선에만 사용합니다. 이 공유는 설정 → 개인정보 보호 및 보안 → 분석 및 향상에서 언제든지 중지할 수 있습니다.</p>
+  <h2>7. 문의 시 보내 주시는 정보</h2>
+  <p>지원 페이지의 양식(Google Forms 사용)으로 문의하시는 경우, 운영자는 입력하신 이메일 주소와 문의 내용을 받습니다.</p>
+  <ul>
+  <li>이 정보는 답변과 본 앱 개선에만 사용합니다.</li>
+  <li>문의 처리가 끝나 더 이상 필요하지 않게 되면 삭제합니다(기준: 1년 이내).</li>
+  <li>이 양식은 Google의 서비스를 사용하므로 Google의 개인정보처리방침도 적용됩니다: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
+  </ul>
+  <h2>8. 제3자 제공</h2>
+  <p>운영자는 이용자의 동의가 있는 경우나 법령에 따른 경우를 제외하고, 이용자가 보내 주신 정보를 제3자에게 제공하지 않습니다. 운영자는 캘리포니아 소비자 개인정보 보호법(CCPA)에서 정의하는 개인정보의 "판매" 또는 "공유"를 하지 않습니다.</p>
+  <h2>9. 다른 사이트로의 링크</h2>
+  <p>본 앱에는 지원 페이지, Apple의 구독 관리 화면 등 다른 사이트로의 링크가 포함되어 있습니다. 각 사이트에서 다루어지는 정보에는 해당 사이트의 개인정보 처리방침이 적용됩니다.</p>
+  <h2>10. 아동의 개인정보</h2>
+  <p>본 앱은 연령에 관계없이 어떤 이용자의 정보도 수집하지 않도록 설계되어 있습니다. 14세 미만의 아동은 부모 등 법정대리인과 함께 문의 양식을 이용해 주십시오.</p>
+  <h2>11. 안전 관리</h2>
+  <p>운영자는 이용자가 보내 주신 정보의 유출이나 분실을 막기 위해, 접근할 수 있는 사람을 제한하는 등 적절한 조치를 취합니다.</p>
+  <h2>12. 이용자의 권리</h2>
+  <p>이용자는 운영자가 보유한 이용자에 관한 정보(문의 양식으로 보내 주신 정보)의 열람, 정정, 처리 정지 또는 삭제를 요구할 수 있습니다. 거주 지역에 따라 대한민국 「개인정보 보호법」, EU·영국 일반 개인정보 보호 규정(GDPR), CCPA 등의 법령에 따른 추가 권리(이의 제기권, 감독 기관에 민원을 제기할 권리 등)를 가질 수 있습니다. GDPR이 적용되는 경우, 문의 처리의 법적 근거는 답변을 위한 운영자의 정당한 이익입니다. 요구하실 때는 아래 연락처로 문의해 주십시오. 본인 확인을 위해 문의에 사용하신 이메일 주소로 연락을 부탁드릴 수 있습니다. 법령에 따라 보관해야 하는 정보는 삭제하지 못할 수 있습니다.</p>
+  <p>운영자는 이용자의 사진, 분석 결과, 이용 횟수를 보유하지 않으므로 이를 제공하거나 삭제할 수 없습니다. 기기에 저장된 앱 설정은 본 앱을 삭제하면 지워집니다. 다만, 내보내기 한도를 정확하게 유지하기 위해 키체인에 저장된 이용 정보(제4항)는 본 앱을 삭제한 뒤에도 기기에 남습니다. iCloud에 저장된 이용 정보는 iCloud 설정에서 관리할 수 있습니다.</p>
+  <h2>13. 본 방침의 변경</h2>
+  <p>운영자는 법령이나 본 앱의 변경에 맞추어 본 방침을 변경할 수 있습니다. 중요한 변경은 본 앱 또는 지원 페이지에서 미리 알립니다.</p>
+  <h2>14. 언어</h2>
+  <p>본 방침은 일본어로 작성되었습니다. 이 한국어 번역본과 일본어 원문의 내용이 다른 경우 일본어 원문이 우선합니다.</p>
+  <h2>15. 문의처</h2>
+  <p>Utsuran 운영 사무국<br>문의 양식: 지원 페이지의 양식을 이용해 주십시오. <a href="https://utsuran-app.github.io/support.html">https://utsuran-app.github.io/support.html</a></p>
+</article>
+<article data-lang="zh-Hant" lang="zh-Hant">
+  <h1>隱私權政策</h1>
+  <p class="date">制定日期：2026年12月3日<br>修訂日期：2026年12月4日</p>
+  <div class="flow" aria-label="照片處理流程">
+    <div class="node"><svg><use href="#i-photo"/></svg>您選擇的照片</div>
+    <div class="arr" aria-hidden="true">→</div>
+    <div class="node dev"><svg><use href="#i-phone"/></svg>只在這台裝置上<br>偵測與編輯</div>
+    <div class="arr" aria-hidden="true">→</div>
+    <div class="node"><svg><use href="#i-clean"/></svg>已移除資訊的影像</div>
+  </div>
+  <p class="nocloud"><svg><use href="#i-nocloud"/></svg>影像不會傳送至外部伺服器</p>
+  <p>本隱私權政策說明 Utsuran 營運單位（以下稱「營運者」）如何處理 iOS App「BlurGuard」（在日本的名稱為「Utsuran」，以下合稱「本 App」）使用者的資訊。</p>
+  <h2>1. 基本原則</h2>
+  <p>本 App 的目的是讓您能放心分享照片，而不透露您的身分或所在位置。因此，分析、編輯與後設資料移除全部在您的裝置上進行，本 App 的設計也不會將您的照片或分析結果傳送至營運者的伺服器或任何第三方。本 App 不需註冊帳號，也不含廣告或分析工具。</p>
+  <p>只有在您主動下載追加貼圖包時，本 App 才會從 Apple 的伺服器接收貼圖影像（App Store 隨選資源）。此時不會傳送您的照片或使用資訊。</p>
+  <h2>2. 我們不蒐集的資訊</h2>
+  <p>營運者不會透過本 App 蒐集下列資訊：</p>
+  <ul>
+  <li>您的照片、編輯後的影像，以及照片中的位置資訊等後設資料</li>
+  <li>AI 分析結果、偵測到的區域、從照片辨識出的文字</li>
+  <li>姓名、電子郵件地址、電話號碼等帳號資訊（本 App 沒有帳號）</li>
+  <li>廣告識別碼（IDFA）、裝置的位置資訊、聯絡人</li>
+  <li>您在本 App 中的操作等使用與行為資料（我們不使用分析或廣告工具）</li>
+  </ul>
+  <h2>3. 只在裝置上處理的資訊</h2>
+  <p>下列資訊只在您的裝置上處理，不會傳送到任何地方：</p>
+  <ul>
+  <li><strong>您選擇的照片</strong>：本 App 使用 iOS 標準的照片選擇畫面。本 App 只能存取您選擇的照片，無法存取整個照片圖庫。</li>
+  <li><strong>分析結果</strong>：偵測到的臉部、眼睛、文字、矩形區域、QR 碼或條碼、辨識出的文字，以及照片後設資料的檢查結果，只在編輯期間保存在記憶體中，編輯結束後即予捨棄。</li>
+  <li><strong>匯出的影像</strong>：選擇「儲存到照片」時會儲存到照片圖庫；選擇「分享」時會交給您選擇的分享對象。儲存時使用「僅限加入照片」權限，因此本 App 無法讀取圖庫中的其他照片。</li>
+  </ul>
+  <h2>4. 儲存在裝置與 iCloud 的資訊</h2>
+  <p>為了正確套用匯出上限與 24 小時標準通行證，本 App 會將下列使用資訊儲存在裝置的鑰匙圈中。若您已登入 iCloud，也會儲存在 Apple 的 iCloud 鍵值儲存空間，讓使用相同 Apple 帳號的裝置之間保持同步：</p>
+  <ul>
+  <li>計算的月份</li>
+  <li>該月份匯出的影像張數</li>
+  <li>目前為止遮蓋項目的累計數</li>
+  <li>24 小時標準通行證的到期時間，以及使用該通行證匯出的張數</li>
+  </ul>
+  <p>這些資訊不包含影像內容，也不包含姓名等可識別您的資訊。儲存在 iCloud 的資訊保存在由 Apple 管理的您本人的 iCloud 中，營運者無法存取。此外，本 App 會在裝置上儲存是否已同意使用條款等 App 設定。</p>
+  <h2>5. 購買資訊</h2>
+  <p>付費方案的購買與付款，是透過 Apple 的 App 內購買（StoreKit）進行。</p>
+  <ul>
+  <li>信用卡號碼等付款資訊由 Apple 處理。營運者不會取得或保存這些資訊。</li>
+  <li>為了確認您使用的方案，本 App 會在裝置上從 Apple 接收購買資訊（購買的方案、購買日期、到期日、交易 ID 等）。本 App 不會將這些資訊傳送至營運者的伺服器。</li>
+  <li>營運者會從 Apple 收到彙總的銷售報告，其中不包含可識別您的付款資訊。</li>
+  </ul>
+  <p>有關 Apple 如何處理資訊，請參閱 Apple 的隱私權政策：<a href="https://www.apple.com/tw/legal/privacy/">https://www.apple.com/tw/legal/privacy/</a></p>
+  <h2>6. Apple 提供的資訊</h2>
+  <p>若您在 iPhone 設定中允許（例如「與 App 開發者分享」），Apple 可能會以無法識別您的形式，向營運者提供當機報告與使用統計。營運者僅將其用於修正錯誤與改善本 App。您隨時可以在「設定」→「隱私權與安全性」→「分析與改進」中停止分享。</p>
+  <h2>7. 聯絡我們時您提供的資訊</h2>
+  <p>若您透過支援頁面的表單（使用 Google 表單）與我們聯絡，營運者會收到您輸入的電子郵件地址與訊息內容。</p>
+  <ul>
+  <li>這些資訊僅用於回覆您與改善本 App。</li>
+  <li>處理完您的詢問且不再需要時，我們會予以刪除（原則上於一年內）。</li>
+  <li>由於此表單使用 Google 的服務，Google 的隱私權政策亦適用：<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
+  </ul>
+  <h2>8. 提供給第三方</h2>
+  <p>除經您同意或依法令規定外，營運者不會將您提供的資訊提供給第三方。營運者不會「出售」或「分享」加州消費者隱私法（CCPA）所定義的個人資訊。</p>
+  <h2>9. 連結至其他網站</h2>
+  <p>本 App 含有連結至支援頁面、Apple 訂閱管理畫面等其他網站的連結。各網站處理的資訊，適用該網站的隱私權政策。</p>
+  <h2>10. 兒童隱私</h2>
+  <p>本 App 的設計不會蒐集任何年齡使用者的資訊。未滿 13 歲的兒童，請與父母或監護人一起使用聯絡表單。</p>
+  <h2>11. 安全管理</h2>
+  <p>營運者會採取限制可存取人員等適當措施，防止您提供的資訊外洩或遺失。</p>
+  <h2>12. 您的權利</h2>
+  <p>您可以要求營運者提供、更正、停止使用或刪除營運者所持有關於您的資訊（即您透過聯絡表單提供的資訊）。依您居住的地區，您可能還享有臺灣《個人資料保護法》、歐盟／英國一般資料保護規則（GDPR）、CCPA 等法令規定的其他權利，例如提出異議的權利，以及向主管機關申訴的權利。適用 GDPR 時，處理您詢問的法律依據是營運者為回覆您而具有的正當利益。如需提出請求，請透過下方聯絡方式與我們聯繫。為確認您的身分，我們可能會請您使用詢問時所用的電子郵件地址與我們聯絡。依法令必須保存的資訊，我們可能無法刪除。</p>
+  <p>營運者不持有您的照片、分析結果或使用次數，因此無法提供或刪除這些資訊。儲存在裝置上的 App 設定，會在刪除本 App 時一併清除。但為了準確維持匯出上限，儲存在鑰匙圈中的使用資訊（第4項）在刪除本 App 後仍會留在裝置上。儲存在 iCloud 的使用資訊，可在 iCloud 設定中管理。</p>
+  <h2>13. 本政策的變更</h2>
+  <p>營運者可能因應法令或本 App 的變更而修改本政策。重要變更將事先於本 App 或支援頁面公告。</p>
+  <h2>14. 語言</h2>
+  <p>本政策以日文撰寫。本繁體中文譯本與日文原文內容不一致時，以日文原文為準。</p>
+  <h2>15. 聯絡方式</h2>
+  <p>Utsuran 營運單位<br>聯絡表單：請使用支援頁面上的表單。<a href="https://utsuran-app.github.io/support.html">https://utsuran-app.github.io/support.html</a></p>
+</article>
+<footer class="note" style="margin-top:40px"><a href="./">Utsuran / BlurGuard</a> · <a href="terms.html">利用規約 / Terms / 이용약관 / 使用條款</a> · <a href="support.html">サポート / Support</a></footer>
 </main>
 <script>
 {
@@ -217,12 +372,16 @@ th{font-size:13px;color:var(--mute);font-weight:600}
     for (const a of document.querySelectorAll('[data-lang]')) a.classList.toggle('on', a.dataset.lang === lang);
     for (const b of document.querySelectorAll('[data-set]')) b.setAttribute('aria-pressed', String(b.dataset.set === lang));
     document.documentElement.lang = lang;
-    document.title = lang === 'ja' ? 'Utsuran プライバシーポリシー' : 'BlurGuard Privacy Policy';
+    document.title = ({"ja": "Utsuran プライバシーポリシー", "en": "BlurGuard Privacy Policy", "ko": "BlurGuard 개인정보 처리방침", "zh-Hant": "BlurGuard 隱私權政策"})[lang] || 'BlurGuard Privacy Policy';
   };
   const initial = () => {
     const h = location.hash.slice(1);
-    if (h === 'ja' || h === 'en') return h;
-    return (navigator.language || 'ja').toLowerCase().startsWith('ja') ? 'ja' : 'en';
+    if (['ja', 'en', 'ko', 'zh-Hant'].includes(h)) return h;
+    const n = (navigator.language || 'ja').toLowerCase();
+    if (n.startsWith('ja')) return 'ja';
+    if (n.startsWith('ko')) return 'ko';
+    if (n.startsWith('zh-hant') || n.startsWith('zh-tw') || n.startsWith('zh-hk') || n.startsWith('zh-mo')) return 'zh-Hant';
+    return 'en';
   };
   for (const b of document.querySelectorAll('[data-set]')) {
     b.addEventListener('click', () => { set(b.dataset.set); try { history.replaceState(null, '', '#' + b.dataset.set); } catch (e) {} });
