@@ -13,11 +13,11 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181c,#eceef1);--mute:light-dark(#5b6270,#a3a9b5);--line:light-dark(#e3e6ea,#2a2e35);--acc:light-dark(#0a66d8,#5aa2ff);--soft:light-dark(#f2f6fc,#18202c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Apple SD Gothic Neo","Noto Sans KR","PingFang TC","Noto Sans TC","Segoe UI",sans-serif;overflow-x:clip}
 main{max-width:720px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,16px) 64px}
 header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:28px}
 .app{font-weight:700;font-size:15px;color:var(--mute);text-decoration:none}
-.lang{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:999px}
+.lang{display:flex;flex-wrap:wrap;gap:4px;background:var(--soft);padding:4px;border-radius:999px}
 .lang button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:8px 16px;border-radius:999px;min-height:40px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--acc);color:#fff}
 .lang button:focus-visible,.cta:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -34,6 +34,7 @@ a{color:var(--acc)}
 footer{margin-top:40px;font-size:14px;color:var(--mute)}
 [data-lang]{display:none}
 [data-lang].on{display:block}
+[lang=ko]{word-break:keep-all;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -43,6 +44,8 @@ footer{margin-top:40px;font-size:14px;color:var(--mute)}
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-set="ja">日本語</button>
     <button type="button" data-set="en">English</button>
+    <button type="button" id="btn-ko" data-set="ko">한국어</button>
+    <button type="button" id="btn-zh-Hant" data-set="zh-Hant">繁體中文</button>
   </div>
 </header>
 
@@ -99,6 +102,58 @@ footer{margin-top:40px;font-size:14px;color:var(--mute)}
   <details><summary>I’d like a refund</summary>
     <p>Refunds for App Store purchases are handled by Apple. Please request one at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p></details>
 </article>
+<article data-lang="ko" lang="ko">
+  <h1>지원</h1>
+  <div class="contact">
+    <p>문의나 버그 신고는 아래 양식을 이용해 주세요. 답변을 원하시면 양식에 이메일 주소를 적어 주세요. (한국어로 작성하셔도 됩니다)</p>
+    <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeYrD-xB-4xxdxY2SkHQpD2ZhW9ZZeAeaxk7x6nbOMbTbroYg/viewform">문의 양식 열기</a>
+    <p class="note">버그의 경우 기기 모델, iOS 버전, 어떤 화면에서 무엇을 했는지 알려 주시면 더 빨리 해결할 수 있습니다.</p>
+  </div>
+
+  <h2>자주 묻는 질문</h2>
+  <details><summary>사진이 어딘가로 전송되나요?</summary>
+    <p>아니요. 감지, 편집, 메타데이터 삭제는 모두 기기 안에서 이루어지며, 사진은 서버로 전송되지 않습니다. 자세한 내용은 <a href="privacy.html#ko">개인정보 처리방침</a>을 확인해 주세요.</p></details>
+  <details><summary>위치 정보(Exif)가 정말 삭제되나요?</summary>
+    <p>내보낸 이미지는 위치, 촬영 일시, 카메라 기종 등의 메타데이터가 없는 새 이미지로 만들어집니다. 내보낼 때 결과를 다시 확인하고, 남아 있으면 내보내기를 중단합니다. 원본 사진은 변경되지 않습니다.</p></details>
+  <details><summary>AI가 놓친 부분이 있어요</summary>
+    <p>편집 화면에서 브러시 버튼을 눌러 수동 브러시로 바꾼 뒤, 가리고 싶은 부분을 손가락으로 덧칠해 추가하세요. 실수했을 때는 실행 취소를 사용하세요.</p></details>
+  <details><summary>매월 몇 장까지 내보낼 수 있나요?</summary>
+    <p>무료: 15장, Standard: 300장, Pro: 2,000장(매월)입니다. 매월 1일에 초기화됩니다.</p></details>
+  <details><summary>24시간 스탠더드 패스란 무엇인가요?</summary>
+    <p>자동 갱신되지 않는 일회성 구매입니다. 구매 후 24시간 동안 Standard와 같은 가리기 방식을 쓸 수 있고 최대 100장까지 내보낼 수 있습니다. 이용 중에 추가로 구매하면 24시간과 100장이 더해집니다. "구입 복원"으로는 복원되지 않습니다.</p></details>
+  <details><summary>구매한 플랜이 반영되지 않아요</summary>
+    <p>앱의 설정 또는 플랜 화면에서 "구입 복원"을 눌러 주세요. 같은 Apple 계정으로 구매한 플랜이 복원됩니다.</p></details>
+  <details><summary>구독은 어떻게 해지하나요?</summary>
+    <p>iPhone 설정 → 사용자 이름 → 구독에서 해지하거나, 앱 설정의 "구독 관리"를 눌러 주세요. 다음 갱신을 막으려면 현재 기간이 끝나기 최소 24시간 전까지 해지해 주세요.</p></details>
+  <details><summary>환불을 받고 싶어요</summary>
+    <p>App Store 구매의 환불은 Apple이 처리합니다. <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>에서 요청해 주세요.</p></details>
+</article>
+<article data-lang="zh-Hant" lang="zh-Hant">
+  <h1>支援</h1>
+  <div class="contact">
+    <p>如有問題或要回報錯誤，請使用下方表單。若希望收到回覆，請在表單中填寫電子郵件地址。（可使用中文填寫）</p>
+    <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeYrD-xB-4xxdxY2SkHQpD2ZhW9ZZeAeaxk7x6nbOMbTbroYg/viewform">開啟聯絡表單</a>
+    <p class="note">回報錯誤時，若能告訴我們裝置型號、iOS 版本，以及在哪個畫面做了什麼操作，能幫助我們更快修正。</p>
+  </div>
+
+  <h2>常見問題</h2>
+  <details><summary>照片會被傳送到別的地方嗎？</summary>
+    <p>不會。偵測、編輯與後設資料移除全部在你的裝置上進行，照片不會傳送到任何伺服器。詳情請參閱<a href="privacy.html#zh-Hant">隱私權政策</a>。</p></details>
+  <details><summary>位置資訊（Exif）真的會被移除嗎？</summary>
+    <p>匯出的影像會重新產生，不含位置、拍攝日期時間、相機型號等後設資料。匯出時會再次檢查，若仍有殘留就會停止匯出。原始照片不會被變更。</p></details>
+  <details><summary>AI 漏掉了某些地方</summary>
+    <p>在編輯畫面點按筆刷按鈕切換為手動筆刷，再用手指塗抹想遮蓋的地方即可新增。操作失誤時可以使用復原。</p></details>
+  <details><summary>每個月可以匯出幾張？</summary>
+    <p>免費：15 張，Standard：300 張，Pro：2,000 張（每月）。每月 1 日歸零。</p></details>
+  <details><summary>什麼是 24 小時標準通行證？</summary>
+    <p>不會自動續訂的單次購買。購買後 24 小時內，可使用與 Standard 相同的遮蓋方式，並最多匯出 100 張。在有效期間再次購買，會增加 24 小時與 100 張。無法透過「回復購買項目」回復。</p></details>
+  <details><summary>購買的方案沒有反映</summary>
+    <p>請在 App 的設定或方案畫面點按「回復購買項目」。使用相同 Apple 帳號購買的方案會被回復。</p></details>
+  <details><summary>如何取消訂閱？</summary>
+    <p>前往 iPhone「設定」→ 你的名稱 →「訂閱項目」，或在 App 的設定中點按「管理訂閱」。若要停止下次續訂，請在目前期間結束前至少 24 小時取消。</p></details>
+  <details><summary>我想申請退款</summary>
+    <p>App Store 購買項目的退款由 Apple 處理。請至 <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a> 申請。</p></details>
+</article>
 
 <footer><a href="privacy.html">Privacy Policy / プライバシーポリシー</a> · <a href="terms.html">Terms of Use / 利用規約</a> · <a href="tokushoho.html">特定商取引法に基づく表記</a></footer>
 </main>
@@ -108,12 +163,16 @@ footer{margin-top:40px;font-size:14px;color:var(--mute)}
     for (const a of document.querySelectorAll('[data-lang]')) a.classList.toggle('on', a.dataset.lang === lang);
     for (const b of document.querySelectorAll('[data-set]')) b.setAttribute('aria-pressed', String(b.dataset.set === lang));
     document.documentElement.lang = lang;
-    document.title = lang === 'ja' ? 'Utsuran サポート' : 'BlurGuard Support';
+    document.title = ({ja: 'Utsuran サポート', en: 'BlurGuard Support', ko: 'BlurGuard 지원', 'zh-Hant': 'BlurGuard 支援'})[lang] || 'BlurGuard Support';
   };
   const initial = () => {
     const h = location.hash.slice(1);
-    if (h === 'ja' || h === 'en') return h;
-    return (navigator.language || 'ja').toLowerCase().startsWith('ja') ? 'ja' : 'en';
+    if (['ja', 'en', 'ko', 'zh-Hant'].includes(h)) return h;
+    const n = (navigator.language || 'ja').toLowerCase();
+    if (n.startsWith('ja')) return 'ja';
+    if (n.startsWith('ko')) return 'ko';
+    if (n.startsWith('zh-hant') || n.startsWith('zh-tw') || n.startsWith('zh-hk') || n.startsWith('zh-mo')) return 'zh-Hant';
+    return 'en';
   };
   for (const b of document.querySelectorAll('[data-set]')) {
     b.addEventListener('click', () => { set(b.dataset.set); try { history.replaceState(null, '', '#' + b.dataset.set); } catch (e) {} });
